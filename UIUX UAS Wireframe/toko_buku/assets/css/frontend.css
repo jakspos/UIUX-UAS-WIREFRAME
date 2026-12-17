@@ -1,0 +1,226 @@
+/* Frontend Wireframe (Grayscale) Stylesheet - Toko Buku Kelompok 10 */
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.bg-wire {
+    background-color: #F5F5F5;
+}
+
+/* Pastikan view yang disembunyikan tidak tertimpa utility flex/grid Tailwind */
+.frontend-view.hidden {
+    display: none !important;
+}
+
+/* Palet Grayscale Wireframe */
+.btn-wire-dark {
+    background-color: #262626;
+    color: #FFFFFF;
+}
+
+.btn-wire-dark:hover {
+    background-color: #404040;
+}
+
+.btn-wire-outline {
+    background-color: #FFFFFF;
+    border: 1px solid #262626;
+    color: #171717;
+}
+
+.btn-wire-outline:hover {
+    background-color: #F0F0F0;
+}
+
+.footer-wire {
+    background-color: #2E2E2E;
+}
+
+/* Navbar Active State */
+.nav-link-item.active {
+    color: #171717;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Carousel Background Grayscale (3 Slide) */
+.banner-slide-1 {
+    background-color: #EBEBEB;
+}
+
+.banner-slide-2 {
+    background-color: #E2E2E2;
+}
+
+.banner-slide-3 {
+    background-color: #EAEAEA;
+}
+
+.shelf-wireframe-box {
+    background-color: #FFFFFF;
+    border: 1.5px dashed #8C8C8C;
+}
+
+.hero-slide:not(.active) {
+    display: none !important;
+}
+
+.hero-slide.active {
+    display: grid !important;
+    animation: fadeSlideIn 0.35s ease;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    border: 1px solid #A3A3A3;
+    color: #262626;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.15s ease;
+}
+
+.carousel-arrow:hover {
+    transform: translateY(-50%) scale(1.06);
+}
+
+.dot-active {
+    background-color: #262626;
+}
+
+.dot-inactive {
+    background-color: #C7C7C7;
+}
+
+/* Placeholder Sampul Buku Wireframe */
+.book-hardcover {
+    position: relative;
+    border-radius: 6px;
+    border: 1px solid #A3A3A3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.25rem 1rem 1.65rem;
+    text-align: center;
+    color: #171717;
+    font-weight: 700;
+    overflow: hidden;
+    user-select: none;
+}
+
+.book-hardcover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    width: 2px;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.book-hardcover-lg {
+    border-radius: 10px;
+    padding: 2rem 2rem 2rem 2.75rem;
+}
+
+.book-hardcover-lg::before {
+    left: 20px;
+    width: 2.5px;
+}
+
+/* Filter Category Pills */
+.cat-filter-btn {
+    background-color: #FFFFFF;
+    border: 1px solid #404040;
+    color: #262626;
+}
+
+.cat-filter-btn:hover {
+    background-color: #EBEBEB;
+}
+
+.cat-filter-btn.active {
+    background-color: #262626;
+    color: #FFFFFF;
+}
+
+/* Placeholder Video Promosi Wireframe */
+.video-wireframe-card {
+    background-color: #E5E5E5;
+    border: 1.5px dashed #737373;
+}
+
+.video-wireframe-card:focus-visible {
+    outline: 2px solid #262626;
+    outline-offset: 2px;
+}
+
+.book-card-item {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.book-card-item:hover {
+    transform: translateY(-2px);
+    border-color: #525252;
+}
+
+/* Auth Tabs, Notice & User Badge (F5 & F4) */
+.auth-tab-btn {
+    background-color: #F5F5F5;
+    color: #525252;
+    border-bottom: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-tab-btn:hover {
+    color: #171717;
+}
+
+.auth-tab-btn.active {
+    background-color: #FFFFFF;
+    color: #171717;
+    font-weight: 700;
+    border-bottom: 2px solid #262626;
+}
+
+.wire-notice {
+    background-color: #F5F5F5;
+    border: 1px dashed #525252;
+    color: #262626;
+}
+
+.wire-alert-error {
+    background-color: #EBEBEB;
+    border: 1px solid #262626;
+    color: #171717;
+}
+
+.wire-user-badge {
+    background-color: #F5F5F5;
+    border: 1px solid #BDBDBD;
+    color: #262626;
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Toko Buku — Wireframe AdminLTE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/backend.css" />
+</head>
+
+<body class="admin-shell">
+
+    <div class="d-flex min-vh-100">
+        <!-- SIDEBAR KIRI (B1 - B7) -->
+        <aside id="adminSidebar" class="admin-sidebar d-flex flex-column">
+            <div class="sidebar-brand">
+                Admin Toko Buku
+            </div>
+
+            <nav class="nav flex-column px-2 pt-2 gap-1 flex-grow-1">
+                <button type="button" data-admin-view="b1" class="sidebar-menu-btn nav-link text-start active">
+                    Dashboard
+                </button>
+                <button type="button" data-admin-view="b2" class="sidebar-menu-btn nav-link text-start">
+                    Data Buku
+                </button>
+                <button type="button" data-admin-view="b4" class="sidebar-menu-btn nav-link text-start">
+                    Data Kategori
+                </button>
+                <button type="button" data-admin-view="b6" class="sidebar-menu-btn nav-link text-start">
+                    Data Pesanan
+                </button>
+                <a href="index.html" class="sidebar-menu-btn nav-link text-start text-decoration-none">
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- AREA KONTEN KANAN -->
+        <div class="flex-grow-1 d-flex flex-column bg-white admin-content-wrap">
+            <!-- Top Header -->
+            <header class="admin-topbar px-4 d-flex align-items-center justify-content-between bg-white">
+                <button type="button" id="btnSidebarToggle" class="btn btn-sm border-0 p-1 text-dark fs-5 lh-1"
+                    aria-label="Toggle Sidebar">
+                    &#9776;
+                </button>
+
+                <div class="dropdown">
+                    <button
+                        class="btn btn-sm btn-link text-dark text-decoration-none fw-semibold dropdown-toggle admin-user-btn"
+                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Admin
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                        <li><a class="dropdown-item small" href="index.html">Lihat Frontend User</a></li>
+                        <li><button type="button" id="btnResetDemoData" class="dropdown-item small">Reset Data
+                                Default</button></li>
+                        <li>
+                            <hr class="dropdown-divider" />
+                        </li>
+                        <li><a class="dropdown-item small" href="index.html">Logout</a></li>
+                    </ul>
+                </div>
+            </header>
+
+            <!-- Main Workspace -->
+            <main class="p-4 flex-grow-1 bg-white">
+                <!-- Notifikasi Singkat -->
+                <div id="adminToastAlert" class="alert alert-secondary border py-2 px-3 small d-none mb-3" role="alert">
+                </div>
+
+                <!-- =======================================================
+             B1 - DASHBOARD ADMIN
+        ======================================================== -->
+                <section id="view-b1" class="admin-view-panel">
+                    <h1 class="page-heading mb-4">Dashboard</h1>
+
+                    <!-- 4 Kartu Statistik Gelap Wireframe -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-wire-card">
+                                <div id="statTotalBuku" class="stat-wire-value">128</div>
+                                <div class="stat-wire-label">Total Buku</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-wire-card">
+                                <div id="statTotalKategori" class="stat-wire-value">8</div>
+                                <div class="stat-wire-label">Kategori</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-wire-card">
+                                <div id="statPesananBaru" class="stat-wire-value">42</div>
+                                <div class="stat-wire-label">Pesanan Baru</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-wire-card">
+                                <div id="statPenjualanBulan" class="stat-wire-value">Rp 5,2 jt</div>
+                                <div class="stat-wire-label">Penjualan Bulan Ini</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grafik Penjualan: Box Placeholder X Wireframe -->
+                    <h2 class="section-subheading mb-3">Grafik Penjualan</h2>
+                    <div id="salesChartContainer" class="wireframe-xbox sales-chart-box"
+                        aria-label="Placeholder Grafik Penjualan">
+                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            <line x1="0" y1="0" x2="100" y2="100" stroke="#C8C8C8" stroke-width="1"
+                                vector-effect="non-scaling-stroke" />
+                            <line x1="100" y1="0" x2="0" y2="100" stroke="#C8C8C8" stroke-width="1"
+                                vector-effect="non-scaling-stroke" />
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- =======================================================
+             B2 - LIST DATA BUKU
+        ======================================================== -->
+                <section id="view-b2" class="admin-view-panel d-none">
+                    <h1 class="page-heading mb-3">Data Buku</h1>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <button type="button" id="btnOpenAddBook" class="btn btn-wire-solid">
+                            + Tambah Buku
+                        </button>
+
+                        <div class="d-flex gap-2">
+                            <input type="text" id="searchBookQuery" class="form-control search-input-wireframe"
+                                placeholder="Cari data..." />
+                            <button type="button" id="btnSearchBook" class="btn btn-wire-solid px-3">Cari</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive wireframe-table-wrap">
+                        <table class="table align-middle mb-0 wireframe-table">
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Judul</th>
+                                    <th>Penulis</th>
+                                    <th>Harga</th>
+                                    <th>Stok</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyBooks"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="paginationBooks" class="wire-pagination mt-3"></div>
+                </section>
+
+                <!-- =======================================================
+             B3 - FORM CRUD BUKU (Tambah / Edit Buku)
+        ======================================================== -->
+                <section id="view-b3" class="admin-view-panel d-none">
+                    <h1 class="page-heading mb-3">Tambah / Edit Buku</h1>
+
+                    <div class="form-card-wire">
+                        <form id="formCrudBook">
+                            <input type="hidden" id="bookFormMode" value="add" />
+
+                            <div class="mb-3">
+                                <label for="inputBookKode" class="form-label wire-label">Kode Buku</label>
+                                <input type="text" id="inputBookKode" class="form-control wire-input"
+                                    placeholder="BK005" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputBookJudul" class="form-label wire-label">Judul</label>
+                                <input type="text" id="inputBookJudul" class="form-control wire-input"
+                                    placeholder="Judul buku" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputBookPenulis" class="form-label wire-label">Penulis</label>
+                                <input type="text" id="inputBookPenulis" class="form-control wire-input"
+                                    placeholder="Nama penulis" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputBookKategori" class="form-label wire-label">Kategori</label>
+                                <select id="inputBookKategori" class="form-select wire-input" required></select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputBookHarga" class="form-label wire-label">Harga</label>
+                                <input type="number" id="inputBookHarga" class="form-control wire-input"
+                                    placeholder="Rp" min="1000" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputBookStok" class="form-label wire-label">Stok</label>
+                                <input type="number" id="inputBookStok" class="form-control wire-input" placeholder="0"
+                                    min="0" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputBookCoverFile" class="form-label wire-label d-block">Sampul
+                                    Buku</label>
+                                <input type="file" id="inputBookCoverFile" class="d-none" accept="image/*" />
+                                <div id="coverUploadPreview" class="wireframe-xbox cover-xbox" role="button"
+                                    tabindex="0" title="Klik untuk preview gambar sampul (opsional)"
+                                    aria-label="Placeholder Sampul Buku">
+                                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                                        <line x1="0" y1="0" x2="100" y2="100" stroke="#C8C8C8" stroke-width="1"
+                                            vector-effect="non-scaling-stroke" />
+                                        <line x1="100" y1="0" x2="0" y2="100" stroke="#C8C8C8" stroke-width="1"
+                                            vector-effect="non-scaling-stroke" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 pt-2">
+                                <button type="submit" class="btn btn-wire-solid px-4">Simpan</button>
+                                <button type="button" id="btnCancelBookForm"
+                                    class="btn btn-wire-outline px-4">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- =======================================================
+             B4 - LIST DATA KATEGORI
+        ======================================================== -->
+                <section id="view-b4" class="admin-view-panel d-none">
+                    <h1 class="page-heading mb-3">Data Kategori</h1>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <button type="button" id="btnOpenAddCategory" class="btn btn-wire-solid">
+                            + Tambah Kategori
+                        </button>
+
+                        <div class="d-flex gap-2">
+                            <input type="text" id="searchCategoryQuery" class="form-control search-input-wireframe"
+                                placeholder="Cari data..." />
+                            <button type="button" id="btnSearchCategory" class="btn btn-wire-solid px-3">Cari</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive wireframe-table-wrap">
+                        <table class="table align-middle mb-0 wireframe-table">
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Nama Kategori</th>
+                                    <th>Deskripsi</th>
+                                    <th>Jumlah Buku</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyCategories"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="paginationCategories" class="wire-pagination mt-3"></div>
+                </section>
+
+                <!-- =======================================================
+             B5 - FORM CRUD KATEGORI (Tambah / Edit Kategori)
+        ======================================================== -->
+                <section id="view-b5" class="admin-view-panel d-none">
+                    <h1 class="page-heading mb-3">Tambah / Edit Kategori</h1>
+
+                    <div class="form-card-wire">
+                        <form id="formCrudCategory">
+                            <input type="hidden" id="catFormMode" value="add" />
+
+                            <div class="mb-3">
+                                <label for="inputCatKode" class="form-label wire-label">Kode Kategori</label>
+                                <input type="text" id="inputCatKode" class="form-control wire-input" placeholder="KT05"
+                                    required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputCatNama" class="form-label wire-label">Nama Kategori</label>
+                                <input type="text" id="inputCatNama" class="form-control wire-input"
+                                    placeholder="Nama kategori" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputCatDeskripsi" class="form-label wire-label">Deskripsi</label>
+                                <input type="text" id="inputCatDeskripsi" class="form-control wire-input"
+                                    placeholder="Deskripsi singkat" required />
+                            </div>
+
+                            <div class="d-flex gap-2 pt-2">
+                                <button type="submit" class="btn btn-wire-solid px-4">Simpan</button>
+                                <button type="button" id="btnCancelCategoryForm"
+                                    class="btn btn-wire-outline px-4">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- =======================================================
+             B6 - LIST DATA PESANAN
+        ======================================================== -->
+                <section id="view-b6" class="admin-view-panel d-none">
+                    <h1 class="page-heading mb-3">Data Pesanan</h1>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <button type="button" id="btnOpenAddOrder" class="btn btn-wire-solid">
+                            + Tambah Pesanan
+                        </button>
+
+                        <div class="d-flex gap-2">
+                            <input type="text" id="searchOrderQuery" class="form-control search-input-wireframe"
+                                placeholder="Cari data..." />
+                            <button type="button" id="btnSearchOrder" class="btn btn-wire-solid px-3">Cari</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive wireframe-table-wrap">
+                        <table class="table align-middle mb-0 wireframe-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Pelanggan</th>
+                                    <th>Buku</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyOrders"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="paginationOrders" class="wire-pagination mt-3"></div>
+                </section>
+
+                <!-- =======================================================
+             B7 - FORM CRUD PESANAN (Tambah / Edit Pesanan)
+        ======================================================== -->
+                <section id="view-b7" class="admin-view-panel d-none">
+                    <h1 class="page-heading mb-3">Tambah / Edit Pesanan</h1>
+
+                    <div class="form-card-wire">
+                        <form id="formCrudOrder">
+                            <input type="hidden" id="orderFormMode" value="add" />
+
+                            <div class="mb-3">
+                                <label for="inputOrderNo" class="form-label wire-label">No. Pesanan</label>
+                                <input type="text" id="inputOrderNo" class="form-control wire-input"
+                                    placeholder="TB-0013" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputOrderPelanggan" class="form-label wire-label">Nama Pelanggan</label>
+                                <input type="text" id="inputOrderPelanggan" class="form-control wire-input"
+                                    placeholder="Nama" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputOrderBuku" class="form-label wire-label">Buku</label>
+                                <select id="inputOrderBuku" class="form-select wire-input" required></select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputOrderJumlah" class="form-label wire-label">Jumlah</label>
+                                <input type="number" id="inputOrderJumlah" class="form-control wire-input" value="1"
+                                    min="1" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputOrderStatus" class="form-label wire-label">Status</label>
+                                <select id="inputOrderStatus" class="form-select wire-input" required>
+                                    <option value="" disabled selected>Baru / Diproses / Dikirim / Selesai</option>
+                                    <option value="Baru">Baru</option>
+                                    <option value="Diproses">Diproses</option>
+                                    <option value="Dikirim">Dikirim</option>
+                                    <option value="Selesai">Selesai</option>
+                                </select>
+                            </div>
+
+                            <div class="d-flex gap-2 pt-2">
+                                <button type="submit" class="btn btn-wire-solid px-4">Simpan</button>
+                                <button type="button" id="btnCancelOrderForm"
+                                    class="btn btn-wire-outline px-4">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- =========================================================
+       MODAL - KONFIRMASI HAPUS (Wireframe)
+  ========================================================== -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-delete-wire">
+            <div class="modal-content wire-modal-card text-center">
+                <h2 class="wire-modal-title">Hapus data ini?</h2>
+                <p class="wire-modal-desc">Data yang dihapus tidak dapat dikembalikan.</p>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" id="btnCancelDeleteModal" class="btn btn-wire-outline px-4"
+                        data-bs-dismiss="modal">
+                        Batal
+                    </button>
+                    <button type="button" id="btnConfirmDeleteAction" class="btn btn-wire-solid px-4">
+                        Ya, Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/backend.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toko Buku — Wireframe Frontend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/frontend.css" />
+</head>
+
+<body class="bg-wire text-neutral-900 antialiased min-h-screen flex flex-col">
+
+    <!-- TOP NAVBAR (F1, F2, F3, F4, F6) -->
+    <header id="mainNavbar" class="sticky top-0 z-30 bg-white border-b border-neutral-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <button type="button" data-nav="f1" class="nav-trigger flex items-center gap-1.5 text-left">
+                <span class="font-extrabold text-base sm:text-lg text-neutral-900 tracking-tight">[LOGO] Toko
+                    Buku</span>
+            </button>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-600">
+                <button type="button" data-nav="f1"
+                    class="nav-trigger nav-link-item active hover:text-neutral-900 transition">Beranda</button>
+                <button type="button" data-nav="f2"
+                    class="nav-trigger nav-link-item hover:text-neutral-900 transition">Katalog</button>
+                <button type="button" data-nav="f4"
+                    class="nav-trigger nav-link-item hover:text-neutral-900 transition">Pemesanan</button>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-3" id="navbarAuthContainer">
+                <button type="button" data-nav="f5"
+                    class="nav-trigger btn-wire-dark px-5 py-2 text-sm font-semibold rounded-md transition">
+                    Masuk
+                </button>
+            </div>
+
+            <!-- Tombol Menu Mobile -->
+            <button type="button" id="btnMobileNav" aria-label="Menu"
+                class="md:hidden p-2 rounded border border-neutral-300 text-neutral-700">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Mobile -->
+        <div id="mobileNavDrawer" class="hidden md:hidden border-t border-neutral-200 bg-white px-4 py-3 space-y-2">
+            <button type="button" data-nav="f1"
+                class="nav-trigger block w-full text-left py-1.5 text-sm font-medium text-neutral-700">Beranda</button>
+            <button type="button" data-nav="f2"
+                class="nav-trigger block w-full text-left py-1.5 text-sm font-medium text-neutral-700">Katalog</button>
+            <button type="button" data-nav="f4"
+                class="nav-trigger block w-full text-left py-1.5 text-sm font-medium text-neutral-700">Pemesanan</button>
+            <div class="pt-2 border-t border-neutral-200" id="mobileAuthContainer">
+                <button type="button" data-nav="f5"
+                    class="nav-trigger btn-wire-dark w-full py-2 text-sm font-semibold rounded-md">
+                    Masuk
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1">
+
+        <!-- =========================================================
+         F1 - LANDING PAGE
+    ========================================================== -->
+        <section id="view-f1" class="frontend-view">
+            <!-- Carousel Promo 3 Slide Wireframe -->
+            <div id="heroBannerWrapper"
+                class="banner-slide-1 border-b border-neutral-300 transition-colors duration-300 relative">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 relative">
+                    <!-- Panah Kiri -->
+                    <button type="button" id="carouselPrevBtn" aria-label="Slide Sebelumnya"
+                        class="carousel-arrow left-2 sm:left-4">
+                        &#8249;
+                    </button>
+
+                    <!-- Slide 1 -->
+                    <div class="hero-slide active grid grid-cols-1 md:grid-cols-12 gap-8 items-center px-6 sm:px-14">
+                        <div class="md:col-span-6 space-y-3">
+                            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-neutral-900">
+                                Diskon Akhir Tahun 30%
+                            </h1>
+                            <p class="text-sm text-neutral-600">
+                                Berlaku untuk novel pilihan sampai 31 Desember
+                            </p>
+                            <div class="pt-2">
+                                <button type="button" data-nav="f2"
+                                    class="nav-trigger btn-wire-dark px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-md transition">
+                                    Belanja Sekarang
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:col-span-6">
+                            <div class="shelf-wireframe-box rounded-xl p-6 sm:p-8 flex items-center justify-center">
+                                <svg viewBox="0 0 260 160" class="w-full max-w-xs h-36 sm:h-40"
+                                    aria-label="Wireframe Ilustrasi Rak Buku">
+                                    <rect x="24" y="26" width="36" height="112" rx="4" fill="#A3A3A3" />
+                                    <rect x="68" y="14" width="38" height="124" rx="4" fill="#737373" />
+                                    <rect x="114" y="34" width="36" height="104" rx="4" fill="#B8B8B8" />
+                                    <rect x="158" y="20" width="38" height="118" rx="4" fill="#8C8C8C" />
+                                    <rect x="204" y="30" width="36" height="108" rx="4" fill="#D4D4D4" />
+                                    <rect x="12" y="138" width="236" height="5" rx="2.5" fill="#404040" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="hero-slide hidden grid grid-cols-1 md:grid-cols-12 gap-8 items-center px-6 sm:px-14">
+                        <div class="md:col-span-6 space-y-3">
+                            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-neutral-900">
+                                Paket Buku Pelajaran
+                            </h2>
+                            <p class="text-sm text-neutral-600">
+                                Lebih hemat untuk siswa dan mahasiswa
+                            </p>
+                            <div class="pt-2">
+                                <button type="button" data-nav="f2"
+                                    class="nav-trigger btn-wire-dark px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-md transition">
+                                    Belanja Sekarang
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:col-span-6">
+                            <div class="shelf-wireframe-box rounded-xl p-6 sm:p-8 flex items-center justify-center">
+                                <svg viewBox="0 0 260 160" class="w-full max-w-xs h-36 sm:h-40"
+                                    aria-label="Wireframe Ilustrasi Rak Buku">
+                                    <rect x="24" y="26" width="36" height="112" rx="4" fill="#A3A3A3" />
+                                    <rect x="68" y="14" width="38" height="124" rx="4" fill="#737373" />
+                                    <rect x="114" y="34" width="36" height="104" rx="4" fill="#B8B8B8" />
+                                    <rect x="158" y="20" width="38" height="118" rx="4" fill="#8C8C8C" />
+                                    <rect x="204" y="30" width="36" height="108" rx="4" fill="#D4D4D4" />
+                                    <rect x="12" y="138" width="236" height="5" rx="2.5" fill="#404040" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="hero-slide hidden grid grid-cols-1 md:grid-cols-12 gap-8 items-center px-6 sm:px-14">
+                        <div class="md:col-span-6 space-y-3">
+                            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-neutral-900">
+                                Gratis Ongkir
+                            </h2>
+                            <p class="text-sm text-neutral-600">
+                                Untuk pemesanan minimal Rp 150.000
+                            </p>
+                            <div class="pt-2">
+                                <button type="button" data-nav="f2"
+                                    class="nav-trigger btn-wire-dark px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-md transition">
+                                    Belanja Sekarang
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:col-span-6">
+                            <div class="shelf-wireframe-box rounded-xl p-6 sm:p-8 flex items-center justify-center">
+                                <svg viewBox="0 0 260 160" class="w-full max-w-xs h-36 sm:h-40"
+                                    aria-label="Wireframe Ilustrasi Rak Buku">
+                                    <rect x="24" y="26" width="36" height="112" rx="4" fill="#A3A3A3" />
+                                    <rect x="68" y="14" width="38" height="124" rx="4" fill="#737373" />
+                                    <rect x="114" y="34" width="36" height="104" rx="4" fill="#B8B8B8" />
+                                    <rect x="158" y="20" width="38" height="118" rx="4" fill="#8C8C8C" />
+                                    <rect x="204" y="30" width="36" height="108" rx="4" fill="#D4D4D4" />
+                                    <rect x="12" y="138" width="236" height="5" rx="2.5" fill="#404040" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panah Kanan -->
+                    <button type="button" id="carouselNextBtn" aria-label="Slide Berikutnya"
+                        class="carousel-arrow right-2 sm:right-4">
+                        &#8250;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dots Indikator Carousel -->
+            <div class="flex justify-center items-center gap-2 py-3.5 bg-wire">
+                <button type="button" data-slide-idx="0" aria-label="Slide 1"
+                    class="hero-dot w-2 h-2 rounded-full dot-active"></button>
+                <button type="button" data-slide-idx="1" aria-label="Slide 2"
+                    class="hero-dot w-2 h-2 rounded-full dot-inactive"></button>
+                <button type="button" data-slide-idx="2" aria-label="Slide 3"
+                    class="hero-dot w-2 h-2 rounded-full dot-inactive"></button>
+            </div>
+
+            <!-- Section: Buku Terlaris -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+                <h2 class="text-lg sm:text-xl font-bold text-neutral-900 mb-5">Buku Terlaris</h2>
+                <div id="bestSellerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+
+            <!-- Section: Promo & Layanan -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+                <h2 class="text-lg sm:text-xl font-bold text-neutral-900 mb-5">Promo &amp; Layanan</h2>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-6">
+                        <div id="promoVideoBox" role="button" tabindex="0" aria-label="Putar Video Promosi Toko Buku"
+                            class="video-wireframe-card aspect-video w-full rounded-xl overflow-hidden relative flex flex-col items-center justify-center cursor-pointer">
+                            <div
+                                class="w-14 h-14 rounded-full bg-neutral-700 flex items-center justify-center transition transform hover:scale-105">
+                                <svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </div>
+                            <p class="text-neutral-700 text-xs sm:text-sm font-bold mt-3 tracking-wide">[Video Promosi
+                                Toko Buku]</p>
+                        </div>
+                    </div>
+                    <div class="md:col-span-6 space-y-3">
+                        <h3 class="text-base sm:text-lg font-bold text-neutral-900 flex items-center gap-2">
+                            <span class="text-xs">&#9654;</span> Video: Kenali Toko Kami
+                        </h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed">
+                            Pesan buku secara online, bayar via transfer atau COD, lalu kami kirim ke rumah. Tersedia
+                            paket hemat buku pelajaran dan novel.
+                        </p>
+                        <div class="pt-1">
+                            <button type="button" data-nav="f2"
+                                class="nav-trigger btn-wire-dark px-5 py-2 text-xs sm:text-sm font-semibold rounded-md transition">
+                                Lihat Katalog
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         F2 - KATALOG BUKU
+    ========================================================== -->
+        <section id="view-f2" class="frontend-view hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+                <h1 class="text-xl sm:text-2xl font-bold text-neutral-900 mb-5">Katalog Buku</h1>
+
+                <!-- Search Bar + Tombol Cari -->
+                <div class="flex gap-2.5 mb-4">
+                    <input type="text" id="catalogSearchInput" placeholder="Cari judul atau penulis..."
+                        class="flex-1 px-4 py-2.5 text-sm bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                    <button type="button" id="btnCatalogSearch"
+                        class="btn-wire-dark px-6 py-2.5 text-sm font-semibold rounded-md transition">
+                        Cari
+                    </button>
+                </div>
+
+                <!-- Filter Kategori Pills -->
+                <div id="catalogCategoryBar" class="flex flex-wrap gap-2 mb-7">
+                    <button type="button" data-cat="Semua"
+                        class="cat-filter-btn active px-4 py-1.5 text-xs font-semibold rounded-md transition">Semua</button>
+                    <button type="button" data-cat="Novel"
+                        class="cat-filter-btn px-4 py-1.5 text-xs font-semibold rounded-md transition">Novel</button>
+                    <button type="button" data-cat="Pendidikan"
+                        class="cat-filter-btn px-4 py-1.5 text-xs font-semibold rounded-md transition">Pendidikan</button>
+                    <button type="button" data-cat="Pengembangan Diri"
+                        class="cat-filter-btn px-4 py-1.5 text-xs font-semibold rounded-md transition">Pengembangan
+                        Diri</button>
+                    <button type="button" data-cat="Komik"
+                        class="cat-filter-btn px-4 py-1.5 text-xs font-semibold rounded-md transition">Komik</button>
+                </div>
+
+                <!-- Grid 4 Kolom Katalog Buku -->
+                <div id="catalogBookGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         F3 - DETAIL BUKU
+    ========================================================== -->
+        <section id="view-f3" class="frontend-view hidden">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                    <!-- Cover Kiri -->
+                    <div class="md:col-span-5" id="detailBookVisualContainer"></div>
+
+                    <!-- Info Kanan -->
+                    <div class="md:col-span-7 space-y-4 pt-1">
+                        <h1 id="detailBookTitle" class="text-2xl sm:text-3xl font-extrabold text-neutral-900">Laskar
+                            Pelangi</h1>
+                        <p id="detailBookMeta" class="text-sm text-neutral-500">Andrea Hirata &middot; Novel</p>
+                        <p id="detailBookPrice" class="text-2xl font-extrabold text-neutral-900">Rp 89.000</p>
+                        <p id="detailBookStock" class="text-xs font-bold text-neutral-800">Stok: 24</p>
+                        <p id="detailBookDesc" class="text-sm text-neutral-600 leading-relaxed">
+                            Sinopsis singkat buku ditampilkan di bagian ini, beserta informasi penerbit, tahun terbit,
+                            jumlah halaman, dan ISBN.
+                        </p>
+
+                        <div class="pt-3 flex flex-wrap gap-3">
+                            <button type="button" id="btnDetailOrderNow"
+                                class="btn-wire-dark px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-md transition">
+                                Pesan Sekarang
+                            </button>
+                            <button type="button" data-nav="f2"
+                                class="nav-trigger btn-wire-outline px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-md transition">
+                                Kembali ke Katalog
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         F4 - FORM PEMESANAN (WAJIB LOGIN / BUAT AKUN)
+    ========================================================== -->
+        <section id="view-f4" class="frontend-view hidden">
+            <div class="max-w-lg mx-auto px-4 sm:px-6 py-12">
+                <div class="bg-white border border-neutral-300 rounded-xl p-6 sm:p-8">
+                    <h1 class="text-xl font-bold text-neutral-900 mb-3">Form Pemesanan Buku</h1>
+
+                    <!-- Info Akun yang Sedang Login -->
+                    <div id="f4ActiveUserBadge" class="hidden wire-user-badge text-xs rounded-md px-3 py-2 mb-5"></div>
+
+                    <form id="orderCheckoutForm" class="space-y-4">
+                        <div>
+                            <label for="f4Nama" class="block text-xs font-semibold text-neutral-800 mb-1.5">Nama
+                                Lengkap</label>
+                            <input type="text" id="f4Nama" required placeholder="Masukkan nama"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                        </div>
+
+                        <div>
+                            <label for="f4Hp" class="block text-xs font-semibold text-neutral-800 mb-1.5">No. HP</label>
+                            <input type="text" id="f4Hp" required placeholder="08xxxxxxxxxx"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                        </div>
+
+                        <div>
+                            <label for="f4Alamat" class="block text-xs font-semibold text-neutral-800 mb-1.5">Alamat
+                                Pengiriman</label>
+                            <textarea id="f4Alamat" rows="3" required placeholder="Alamat lengkap"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="f4Buku" class="block text-xs font-semibold text-neutral-800 mb-1.5">Judul
+                                    Buku</label>
+                                <select id="f4Buku" required
+                                    class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md bg-white focus:outline-none focus:border-neutral-700"></select>
+                            </div>
+                            <div>
+                                <label for="f4Jumlah"
+                                    class="block text-xs font-semibold text-neutral-800 mb-1.5">Jumlah</label>
+                                <input type="number" id="f4Jumlah" min="1" max="50" value="1" required
+                                    class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="f4Metode" class="block text-xs font-semibold text-neutral-800 mb-1.5">Metode
+                                Pembayaran</label>
+                            <select id="f4Metode" required
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md bg-white focus:outline-none focus:border-neutral-700">
+                                <option value="Transfer Bank / COD">Transfer Bank / COD</option>
+                                <option value="Transfer Bank">Transfer Bank</option>
+                                <option value="COD">COD (Bayar di Tempat)</option>
+                            </select>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit"
+                                class="btn-wire-dark w-full py-2.5 text-sm font-semibold rounded-md transition">
+                                Kirim Pesanan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         F5 - MASUK & DAFTAR AKUN USER (Tanpa navbar & footer)
+    ========================================================== -->
+        <section id="view-f5"
+            class="frontend-view hidden min-h-screen flex items-center justify-center px-4 py-12 bg-wire">
+            <div class="w-full max-w-sm bg-white border border-neutral-300 rounded-xl overflow-hidden">
+                <!-- Header Brand -->
+                <div class="text-center px-6 pt-6 pb-4">
+                    <p class="text-lg font-extrabold text-neutral-900">[LOGO] Toko Buku</p>
+                    <p id="f5Subtitle" class="text-xs text-neutral-500 mt-1">Masuk atau buat akun untuk memesan</p>
+                </div>
+
+                <!-- Tabs: Masuk / Daftar Akun -->
+                <div class="grid grid-cols-2 border-y border-neutral-300 text-xs font-semibold">
+                    <button type="button" id="tabLoginBtn" data-auth-tab="login"
+                        class="auth-tab-btn active py-2.5 text-center">
+                        Masuk
+                    </button>
+                    <button type="button" id="tabRegisterBtn" data-auth-tab="register"
+                        class="auth-tab-btn py-2.5 text-center border-l border-neutral-300">
+                        Daftar Akun
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4">
+                    <!-- Notice saat diarahkan dari tombol Pesan / Pemesanan -->
+                    <div id="f5AuthNotice" class="hidden wire-notice text-xs leading-relaxed rounded-md px-3 py-2.5">
+                    </div>
+
+                    <!-- Pesan Validasi / Error Inline -->
+                    <div id="f5FormMessage"
+                        class="hidden wire-alert-error text-xs leading-relaxed rounded-md px-3 py-2.5" role="alert">
+                    </div>
+
+                    <!-- FORM 1: MASUK -->
+                    <form id="f5LoginForm" class="space-y-4">
+                        <div>
+                            <label for="f5LoginEmail"
+                                class="block text-xs font-semibold text-neutral-800 mb-1.5">Email</label>
+                            <input type="email" id="f5LoginEmail" required placeholder="nama@email.com"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                        </div>
+
+                        <div>
+                            <label for="f5LoginPassword"
+                                class="block text-xs font-semibold text-neutral-800 mb-1.5">Password</label>
+                            <input type="password" id="f5LoginPassword" required placeholder="••••••••"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                        </div>
+
+                        <button type="submit"
+                            class="btn-wire-dark w-full py-2.5 text-sm font-semibold rounded-md transition">
+                            Masuk
+                        </button>
+
+                        <p class="text-center text-xs text-neutral-500">
+                            Belum punya akun?
+                            <button type="button" data-auth-tab="register"
+                                class="font-semibold text-neutral-900 underline">
+                                Daftar di sini
+                            </button>
+                        </p>
+                    </form>
+
+                    <!-- FORM 2: DAFTAR AKUN BARU -->
+                    <form id="f5RegisterForm" class="hidden space-y-3.5">
+                        <div>
+                            <label for="f5RegNama" class="block text-xs font-semibold text-neutral-800 mb-1.5">Nama
+                                Lengkap</label>
+                            <input type="text" id="f5RegNama" required placeholder="Masukkan nama lengkap"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                        </div>
+
+                        <div>
+                            <label for="f5RegEmail"
+                                class="block text-xs font-semibold text-neutral-800 mb-1.5">Email</label>
+                            <input type="email" id="f5RegEmail" required placeholder="nama@email.com"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                        </div>
+
+                        <div>
+                            <label for="f5RegPassword"
+                                class="block text-xs font-semibold text-neutral-800 mb-1.5">Password</label>
+                            <input type="password" id="f5RegPassword" required minlength="6"
+                                placeholder="Minimal 6 karakter"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                        </div>
+
+                        <div>
+                            <label for="f5RegConfirmPassword"
+                                class="block text-xs font-semibold text-neutral-800 mb-1.5">Konfirmasi Password</label>
+                            <input type="password" id="f5RegConfirmPassword" required minlength="6"
+                                placeholder="Ulangi password"
+                                class="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-md focus:outline-none focus:border-neutral-700" />
+                        </div>
+
+                        <button type="submit"
+                            class="btn-wire-dark w-full py-2.5 text-sm font-semibold rounded-md transition">
+                            Daftar &amp; Lanjutkan
+                        </button>
+
+                        <p class="text-center text-xs text-neutral-500">
+                            Sudah punya akun?
+                            <button type="button" data-auth-tab="login"
+                                class="font-semibold text-neutral-900 underline">
+                                Masuk di sini
+                            </button>
+                        </p>
+                    </form>
+
+                    <!-- Tombol Admin & Kembali -->
+                    <div class="pt-3 border-t border-neutral-200 space-y-3">
+                        <a href="admin.html"
+                            class="btn-wire-outline block w-full py-2 text-center text-xs sm:text-sm font-semibold rounded-md transition">
+                            Masuk sebagai Admin
+                        </a>
+                        <div class="text-center">
+                            <button type="button" data-nav="f1"
+                                class="nav-trigger text-xs text-neutral-500 hover:text-neutral-900">
+                                &larr; Kembali ke Beranda
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+         F6 - PESANAN BERHASIL
+    ========================================================== -->
+        <section id="view-f6" class="frontend-view hidden">
+            <div class="max-w-xl mx-auto px-4 py-24 text-center space-y-4">
+                <div class="w-12 h-12 mx-auto flex items-center justify-center text-neutral-900">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold text-neutral-900">Pesanan Berhasil Dikirim</h1>
+                <p id="f6OrderNote" class="text-xs sm:text-sm text-neutral-600">
+                    No. Pesanan: TB-0013. Admin akan segera memproses pesanan Anda.
+                </p>
+                <div class="pt-2">
+                    <button type="button" data-nav="f1"
+                        class="nav-trigger btn-wire-dark px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-md transition">
+                        Kembali ke Beranda
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER MONOKROM (Tampil di F1, F2, F3, F4) -->
+    <footer id="mainFooter" class="footer-wire text-white py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-1">
+            <p class="font-bold text-sm">Toko Buku</p>
+            <p class="text-xs text-neutral-300">Alamat toko &middot; Kontak &middot; Media sosial</p>
+            <p class="text-xs text-neutral-400 pt-1">&copy; 2026 Toko Buku</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/frontend.js"></script>
+</body>
+
+</html>
