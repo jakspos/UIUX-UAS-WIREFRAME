@@ -1,0 +1,328 @@
+/* Backend Wireframe (Grayscale) - Disamakan dengan Figma B1–B7 & Modal */
+
+.admin-shell {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1F1F1F;
+    background-color: #FFFFFF;
+}
+
+.admin-content-wrap {
+    min-width: 0;
+}
+
+/* Sidebar abu-abu charcoal sesuai Figma */
+.admin-sidebar {
+    width: 220px;
+    min-width: 220px;
+    background-color: #555555;
+    color: #FFFFFF;
+    transition: margin-left 0.25s ease;
+}
+
+.admin-sidebar.collapsed {
+    margin-left: -220px;
+}
+
+.sidebar-brand {
+    padding: 1.15rem 1.25rem 0.85rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+}
+
+/* Kunci warna agar tidak tertimpa biru .nav-link:hover/:focus dari Bootstrap 5 */
+.admin-sidebar .nav-link.sidebar-menu-btn,
+.admin-sidebar .nav-link.sidebar-menu-btn:visited {
+    color: #EAEAEA !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-sidebar .nav-link.sidebar-menu-btn:hover,
+.admin-sidebar .nav-link.sidebar-menu-btn:focus {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF !important;
+}
+
+.admin-sidebar .nav-link.sidebar-menu-btn.active,
+.admin-sidebar .nav-link.sidebar-menu-btn.active:hover,
+.admin-sidebar .nav-link.sidebar-menu-btn.active:focus {
+    background-color: #8C8C8C;
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+/* Top Header */
+.admin-topbar {
+    height: 54px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.admin-user-btn {
+    font-size: 0.825rem;
+    color: #1F1F1F !important;
+}
+
+/* Headings */
+.page-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1F1F1F;
+    letter-spacing: -0.02em;
+}
+
+.section-subheading {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1F1F1F;
+}
+
+/* B1: 4 Kartu Statistik Gelap Teks Putih */
+.stat-wire-card {
+    background-color: #4A4A4A;
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+}
+
+.stat-wire-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.stat-wire-label {
+    font-size: 0.78rem;
+    color: #DCDCDC;
+    margin-top: 0.2rem;
+}
+
+/* Placeholder X Wireframe (B1 Grafik Penjualan & B3 Sampul Buku) */
+.wireframe-xbox {
+    position: relative;
+    background-color: #EAEAEA;
+    border: 1px solid #D4D4D4;
+    overflow: hidden;
+}
+
+.wireframe-xbox svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.sales-chart-box {
+    width: 100%;
+    height: 265px;
+}
+
+.cover-xbox {
+    width: 120px;
+    height: 165px;
+    cursor: pointer;
+}
+
+.cover-xbox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Tombol Solid Gelap & Outline Putih (Identik di B2–B7 & Modal) */
+.btn-wire-solid {
+    background-color: #4A4A4A;
+    border: 1px solid #4A4A4A;
+    color: #FFFFFF;
+    font-size: 0.825rem;
+    font-weight: 600;
+    padding: 0.48rem 1rem;
+    border-radius: 6px;
+}
+
+.btn-wire-solid:hover,
+.btn-wire-solid:focus {
+    background-color: #3A3A3A;
+    border-color: #3A3A3A;
+    color: #FFFFFF;
+}
+
+.btn-wire-outline {
+    background-color: #FFFFFF;
+    border: 1px solid #555555;
+    color: #1F1F1F;
+    font-size: 0.825rem;
+    font-weight: 600;
+    padding: 0.48rem 1rem;
+    border-radius: 6px;
+}
+
+.btn-wire-outline:hover,
+.btn-wire-outline:focus {
+    background-color: #F2F2F2;
+    border-color: #3A3A3A;
+    color: #1F1F1F;
+}
+
+.btn-wire-table-action {
+    background-color: #FFFFFF;
+    border: 1px solid #555555;
+    color: #1F1F1F;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.38rem 0.95rem;
+    border-radius: 6px;
+    min-width: 62px;
+}
+
+.btn-wire-table-action:hover,
+.btn-wire-table-action:focus {
+    background-color: #F0F0F0;
+    border-color: #333333;
+    color: #1F1F1F;
+}
+
+/* Search & Input Forms */
+.search-input-wireframe {
+    min-width: 240px;
+    font-size: 0.825rem;
+    padding: 0.48rem 0.85rem;
+    border: 1px solid #D9D9D9;
+    border-radius: 6px;
+    color: #1F1F1F;
+}
+
+.search-input-wireframe:focus,
+.wire-input:focus {
+    border-color: #555555;
+    box-shadow: none;
+}
+
+.form-card-wire {
+    max-width: 660px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 1.5rem 1.75rem;
+}
+
+.wire-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 0.35rem;
+}
+
+.wire-input {
+    font-size: 0.825rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid #D9D9D9;
+    border-radius: 6px;
+    color: #1F1F1F;
+}
+
+.wire-input::placeholder,
+.search-input-wireframe::placeholder {
+    color: #9A9A9A;
+}
+
+/* Tabel List Data (B2, B4, B6) */
+.wireframe-table-wrap {
+    border: 1px solid #D9D9D9;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    overflow: hidden;
+}
+
+.wireframe-table thead th {
+    background-color: #EFEFEF;
+    color: #1F1F1F;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-bottom: 1px solid #D9D9D9;
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+}
+
+.wireframe-table tbody td {
+    background-color: #FFFFFF;
+    color: #2B2B2B;
+    font-size: 0.825rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.wireframe-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Pagination */
+.wire-pagination {
+    font-size: 0.78rem;
+    color: #777777;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.wire-page-btn {
+    background: transparent;
+    border: 0;
+    padding: 0 0.25rem;
+    font-size: 0.78rem;
+    color: #777777;
+    cursor: pointer;
+}
+
+.wire-page-btn:hover {
+    color: #1F1F1F;
+}
+
+.wire-page-btn.active {
+    color: #1F1F1F;
+    font-weight: 700;
+}
+
+/* Modal Konfirmasi Hapus */
+.modal-delete-wire {
+    max-width: 390px;
+}
+
+.wire-modal-card {
+    background-color: #FFFFFF;
+    border: 0;
+    border-radius: 12px;
+    padding: 2rem 1.75rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.wire-modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1F1F1F;
+    margin-bottom: 0.45rem;
+}
+
+.wire-modal-desc {
+    font-size: 0.825rem;
+    color: #7A7A7A;
+    margin-bottom: 1.4rem;
+}
+
+@media (max-width: 767.98px) {
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1045;
+    }
+}
